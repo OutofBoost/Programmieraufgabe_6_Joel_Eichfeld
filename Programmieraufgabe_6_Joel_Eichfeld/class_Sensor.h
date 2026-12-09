@@ -33,8 +33,8 @@ class Sensor
 	public: 
 		Sensor();
 
-		int get_Sensor_ID(int id);
-		string get_Sensor_Name(string name);
+		int get_Sensor_ID();
+		string get_Sensor_Name();
 
 		virtual void sensorwert_setzen() = 0;
 		virtual void sensorwert_ausgeben() = 0;
