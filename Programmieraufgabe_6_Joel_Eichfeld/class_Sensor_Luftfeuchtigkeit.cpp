@@ -25,12 +25,15 @@ Sensor_Luftfeuchtigkeit::Sensor_Luftfeuchtigkeit(float luftfeuchtigkeit)
 	set_Sensor_Name("Luftfeuchtigkeitssensor");
 }
 
-void Sensor_Luftfeuchtigkeit::sensorwert_setzen(float luftfeuchtigkeit) 
+void Sensor_Luftfeuchtigkeit::sensorwert_setzen() 
 {
+	float luftfeuchtigkeit;
+	cout << "Bitte geben Sie die aktuelle Luftfeuchtigkeit ein: \n";
+	cin >> luftfeuchtigkeit;
 	Sensor_Luftfeuchtigkeit::aktueller_Wert = luftfeuchtigkeit;
 }
 
 void Sensor_Luftfeuchtigkeit::sensorwert_ausgeben() 
 {
-	cout << "Der " << Sensor_Luftfeuchtigkeit::get_sensor_name << " hat die ID: " << Sensor_Luftfeuchtigkeit::get_sensor_id << " und den Wert: " << Sensor_Luftfeuchtigkeit::aktueller_Wert << "!\n";
+	cout << "Der " << Sensor_Luftfeuchtigkeit::get_Sensor_Name << " hat die ID: " << Sensor_Luftfeuchtigkeit::get_Sensor_ID << " und den Wert: " << Sensor_Luftfeuchtigkeit::aktueller_Wert << "!\n";
 }

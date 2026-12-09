@@ -25,6 +25,6 @@ class Sensor_Windstaerke : public Sensor
 	public:
 		Sensor_Windstaerke(float windstaerke, string windrichtung);
 
-		float sensorwert_setzen(float windstaerke, string windrichtung);
+		void sensorwert_setzen();
 		void sensorwert_ausgeben();
 };

@@ -24,6 +24,6 @@ class Sensor_Luftfeuchtigkeit : public Sensor
 	public:
 		Sensor_Luftfeuchtigkeit(float luftfeuchtigkeit);
 
-		void sensorwert_setzen(float wert);
+		void sensorwert_setzen();
 		void sensorwert_ausgeben();
 };

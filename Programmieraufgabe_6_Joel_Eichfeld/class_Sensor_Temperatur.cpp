@@ -27,8 +27,17 @@ Sensor_Temperatur::Sensor_Temperatur(float min, float max, float aktuell)
 	Sensor_Temperatur::set_Sensor_Name("Temperatursensor");
 }
 
-void Sensor_Temperatur::sensorwert_setzen(float min, float max, float aktuell) 
+void Sensor_Temperatur::sensorwert_setzen() 
 {
+	int min, max, aktuell;
+
+	cout << "Bitte geben Sie den Minimumwert des Temperatursensors ein: ";
+	cin >> min;
+	cout << "Bitte geben Sie den Maximumwert des Temperatursensors ein: ";
+	cin >> max;
+	cout << "Bitte geben Sie den aktuellen Wert des Temperatursensors ein: ";
+	cin >> aktuell;
+
 	Sensor_Temperatur::temp_Min = min;
 	Sensor_Temperatur::temp_Max = max;
 	Sensor_Temperatur::temp_aktuell = aktuell;
@@ -36,7 +45,7 @@ void Sensor_Temperatur::sensorwert_setzen(float min, float max, float aktuell)
 
 void Sensor_Temperatur::sensorwert_ausgeben() 
 {
-	cout << "Der " << Sensor_Temperatur::get_sensor_name << " hat die ID: " << Sensor_Temperatur::get_sensor_id << ". Der Minimumwert liegt bei: "
+	cout << "Der " << Sensor_Temperatur::get_Sensor_Name << " hat die ID: " << Sensor_Temperatur::get_Sensor_ID << ". Der Minimumwert liegt bei: "
 		<< Sensor_Temperatur::temp_Min << "°C , der Maximumwert bei: " << Sensor_Temperatur::temp_Max << "°C und aktuell ist es: " << Sensor_Temperatur::temp_aktuell
 		<< "°C warm!\n";
 }

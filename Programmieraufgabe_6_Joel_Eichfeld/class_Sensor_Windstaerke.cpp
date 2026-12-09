@@ -26,13 +26,21 @@ Sensor_Windstaerke::Sensor_Windstaerke(float windstaerke, string windrichtung)
 	set_Sensor_Name("Windstaerkesensor");
 }
 
-float Sensor_Windstaerke::sensorwert_setzen(float windstaerke, string windrichtung) 
+void Sensor_Windstaerke::sensorwert_setzen() 
 {
+	int windstaerke;
+	string windrichtung;
+
+	cout << "Bitte geben Sie die Windstaerke in km/h ein: ";
+	cin >> windstaerke;
+	cout << "Bitte geben Sie die Windrichtung ein: ";
+	cin >> windrichtung;
+
 	Sensor_Windstaerke::windstaerke = windstaerke;
 	Sensor_Windstaerke::windrichtung = windrichtung;
 }
 
 void Sensor_Windstaerke::sensorwert_ausgeben() {
-	cout << "Der " << Sensor_Windstaerke::get_sensor_name << " hat die ID " << Sensor_Windstaerke::get_sensor_name << ". Die Windstaerke betraegt: "
+	cout << "Der " << Sensor_Windstaerke::get_Sensor_Name << " hat die ID " << Sensor_Windstaerke::get_Sensor_ID << ". Die Windstaerke betraegt: "
 		<< Sensor_Windstaerke::windstaerke << " km/h und die Windrichtung: " << Sensor_Windstaerke::windrichtung << "!\n";
 }

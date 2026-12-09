@@ -58,34 +58,18 @@ void main()
 				cout << "Windstaerkesensor[2]\n";
 				cout << "Temperatursensor[3]\n";
 				cout << "Zurueck zum Hauptmenue[0]\n";
+				cin >> auswahl_Sensor;
 				switch (auswahl_Sensor) {
 					case 1:
-					cout << "Bitte geben Sie die neue Mindesttemperatur ein: \n";
-					cin >> temp_Min;
-					cout << "Bitte geben Sie die neue Maximaltemperatur ein: \n";
-					cin >> temp_Max;
-					cout << "Bitte geben Sie die aktuelle Temperatur ein: \n";
-					cin >> temp_aktuell;
-					Temperatursensor.sensorwert_setzen(temp_Min, temp_Max, temp_aktuell);
-						cout << "Bitte geben Sie die Luftfeuchtigkeit an: \n";
-						cin >> luftfeuchtigkeit;
-						Luftfeuchtigkeitssensor.sensorwert_setzen(luftfeuchtigkeit);
+						Luftfeuchtigkeitssensor.sensorwert_setzen();
 						break;
 					case 2:
-						cout << "Bitte geben Sie die neue Windstaerke ein: \n";
-						cin >> windstaerke;
-						cout << "Bitte geben Sie die neue Windrichtung ein: \n";
-						cin >> windrichtung;
-						Windstaerkesensor.sensorwert_setzen(windstaerke, windrichtung);
+						Windstaerkesensor.sensorwert_setzen();
 						break;
 					case 3:
-						cout << "Bitte geben Sie die neue Mindesttemperatur ein: \n";
-						cin >> temp_Min;
-						cout << "Bitte geben Sie die neue Maximaltemperatur ein: \n";
-						cin >> temp_Max;
-						cout << "Bitte geben Sie die aktuelle Temperatur ein: \n";
-						cin >> temp_aktuell;
-						Temperatursensor.sensorwert_setzen(temp_Min, temp_Max, temp_aktuell);
+						Temperatursensor.sensorwert_setzen();
+						break;
+					case 0: 
 						break;
 					default: 
 						cout << "Eingabe ungueltig, bitte erneut eingeben!\n";
@@ -99,6 +83,9 @@ void main()
 			Luftfeuchtigkeitssensor.sensorwert_ausgeben();
 			Windstaerkesensor.sensorwert_ausgeben();
 			Temperatursensor.sensorwert_ausgeben();
+			break;
+		case 0: 
+			cout << "Programm wird beendet!\n";
 			break;
 
 		default: 

@@ -26,12 +26,22 @@ Sensor::Sensor()
 	Sensor::sensor_name = "Sensor";
 }
 
-void Sensor::get_sensor_id(int id) 
+void Sensor::set_Sensor_ID(int id) 
 {
 	Sensor::sensor_id = id;
 }
 
-void Sensor::get_sensor_name(string name) 
+void Sensor::set_Sensor_Name(string name) 
 {
 	Sensor::sensor_name = name;
+}
+
+int Sensor::get_Sensor_ID(int id) 
+{
+	return Sensor::sensor_id;
+}
+
+string Sensor::get_Sensor_Name(string name) 
+{
+	return Sensor::sensor_name;
 }

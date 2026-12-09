@@ -26,6 +26,6 @@ class Sensor_Temperatur : public Sensor
 	public:
 		Sensor_Temperatur(float min, float max, float aktuell);
 
-		void sensorwert_setzen(float min, float max, float aktuell);
+		void sensorwert_setzen();
 		void sensorwert_ausgeben();
 };
