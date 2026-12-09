@@ -1,15 +1,13 @@
 // ******************************************************************************************
-// * Beispielprogramm für die Verwendung von Konstruktoren und Destruktoren unter C++
+// * Programmieraufgabe 6 - Wetterstation (Vererbung und rein virtuelle Methoden in C++)
 // *
 // * Autor: Joel Eichfeld [jo.eichfeld@gmail.com]
-// * Projekt: Programmaufgabe 5 Wartezimmer
-// * Datum: 02.12.2026
+// * Projekt: Programmaufgabe 6 Wetterstation
+// * Datum: 09.12.2026
 // *
 // * Beschreibung:
-// * Es wird ein Wartezimmer simuliert, in dem Patienten mit Name und Versicherungsnummer 
-// * in eine Queue eingereiht werden.
-// * Diese Patienten werden dann aufgerufen und aus der Queue entfernt. Das Wartezimmer 
-// * hat eine begrenzte Kapazität, die beim Erstellen der Queue festgelegt wird.
+// * Implementierung der Klasse Sensor_Luftfeuchtigkeit: Konstruktor (legt ID und
+// * Name fest) sowie Eingabe und Ausgabe des Luftfeuchtigkeitswertes.
 // *
 // ******************************************************************************************
 
@@ -18,6 +16,7 @@ using namespace std;
 #include <iostream>
 #include "class_Sensor_Luftfeuchtigkeit.h"
 
+// Konstruktor: setzt Startwert sowie feste ID und festen Namen des Sensors
 Sensor_Luftfeuchtigkeit::Sensor_Luftfeuchtigkeit(float luftfeuchtigkeit) 
 {
 	Sensor_Luftfeuchtigkeit::aktueller_Wert = luftfeuchtigkeit;
@@ -25,6 +24,7 @@ Sensor_Luftfeuchtigkeit::Sensor_Luftfeuchtigkeit(float luftfeuchtigkeit)
 	set_Sensor_Name("Luftfeuchtigkeitssensor");
 }
 
+// Liest einen neuen Luftfeuchtigkeitswert vom Benutzer ein (Simulation einer Messung)
 void Sensor_Luftfeuchtigkeit::sensorwert_setzen() 
 {
 	float luftfeuchtigkeit;
@@ -33,6 +33,7 @@ void Sensor_Luftfeuchtigkeit::sensorwert_setzen()
 	aktueller_Wert = luftfeuchtigkeit;
 }
 
+// Gibt Name, ID und aktuellen Messwert des Sensors aus
 void Sensor_Luftfeuchtigkeit::sensorwert_ausgeben() 
 {
 	cout << "Der " << get_Sensor_Name() << " hat die ID: " << get_Sensor_ID() << " und den Wert: " << aktueller_Wert << "!\n";
