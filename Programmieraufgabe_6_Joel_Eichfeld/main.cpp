@@ -1,13 +1,16 @@
 // ******************************************************************************************
-// * Beispielprogramm für die Verwendung von Konstruktoren und Destruktoren unter C++
+// * Programmieraufgabe 6 - Wetterstation (Vererbung und rein virtuelle Methoden in C++)
 // *
 // * Autor: Joel Eichfeld [jo.eichfeld@gmail.com]
 // * Projekt: Programmaufgabe 6 Wetterstation
 // * Datum: 09.12.2026
 // *
 // * Beschreibung:
-// * Es wird eine Wetterstation simuliert, in der verschiedene Sensoren (Luftfeuchtigkeit, Windstärke, Temperatur) 
-// * ihre Werte ändern und anzeigen können. 
+// * Hauptprogramm der Wetterstation. Es werden je ein Luftfeuchtigkeits-, Wind- und
+// * Temperatursensor angelegt. Ueber ein Menue in einer Schleife kann der Benutzer
+// * die Messwerte eines bestimmten Sensors eingeben (simulieren) oder die Parameter
+// * und Messwerte aller Sensoren anzeigen lassen, bis das Programm beendet wird.
+// *
 // ******************************************************************************************
 
 
@@ -21,13 +24,16 @@ using namespace std;
 
 void main() 
 {
+	// Auswahl im Haupt- bzw. Untermenue
 	int auswahl_Menue;
 	int auswahl_Sensor;
 
+	// Sensorobjekte mit Startwerten anlegen (ID und Name setzt der jeweilige Konstruktor)
 	Sensor_Luftfeuchtigkeit Luftfeuchtigkeitssensor(25.2);
 	Sensor_Windstaerke Windstaerkesensor(10.5, "Nordost");
 	Sensor_Temperatur Temperatursensor(15, 25, 23);
 
+	// Hauptmenue: wird wiederholt, bis der Benutzer 0 waehlt
 	do
 	{
 		cout << "==========Hauptmenue==========\n";
@@ -39,6 +45,7 @@ void main()
 
 		switch (auswahl_Menue) 
 		{
+		// Untermenue: Messwerte eines bestimmten Sensors eingeben
 		case 1: 
 			do {
 				cout << "Von welchem Sensor sollen die Werte geändert werden?\n";
@@ -47,10 +54,12 @@ void main()
 				cout << "Temperatursensor[3]\n";
 				cout << "Zurueck zum Hauptmenue[0]\n";
 				cin >> auswahl_Sensor;
+				// Die Eingabe erfolgt ueber die jeweils ueberschriebene Methode des Sensors
 				switch (auswahl_Sensor) {
 					case 1:
 						Luftfeuchtigkeitssensor.sensorwert_setzen();
 						break;
+					// Parameter und Messwerte aller Sensoren ausgeben
 					case 2:
 						Windstaerkesensor.sensorwert_setzen();
 						break;

@@ -1,15 +1,13 @@
 // ******************************************************************************************
-// * Beispielprogramm für die Verwendung von Konstruktoren und Destruktoren unter C++
+// * Programmieraufgabe 6 - Wetterstation (Vererbung und rein virtuelle Methoden in C++)
 // *
 // * Autor: Joel Eichfeld [jo.eichfeld@gmail.com]
-// * Projekt: Programmaufgabe 5 Wartezimmer
-// * Datum: 02.12.2026
+// * Projekt: Programmaufgabe 6 Wetterstation
+// * Datum: 09.12.2026
 // *
 // * Beschreibung:
-// * Es wird ein Wartezimmer simuliert, in dem Patienten mit Name und Versicherungsnummer 
-// * in eine Queue eingereiht werden.
-// * Diese Patienten werden dann aufgerufen und aus der Queue entfernt. Das Wartezimmer 
-// * hat eine begrenzte Kapazität, die beim Erstellen der Queue festgelegt wird.
+// * Implementierung der Klasse Sensor_Temperatur: Konstruktor (legt ID und Name
+// * fest) sowie Eingabe und Ausgabe der drei Temperaturwerte.
 // *
 // ******************************************************************************************
 
@@ -18,6 +16,7 @@ using namespace std;
 #include <iostream>
 #include "class_Sensor_Temperatur.h"
 
+// Konstruktor: setzt Startwerte sowie feste ID und festen Namen des Sensors
 Sensor_Temperatur::Sensor_Temperatur(float min, float max, float aktuell) 
 {
 	Sensor_Temperatur::temp_Min = min;
@@ -27,6 +26,7 @@ Sensor_Temperatur::Sensor_Temperatur(float min, float max, float aktuell)
 	Sensor_Temperatur::set_Sensor_Name("Temperatursensor");
 }
 
+// Liest neue Temperaturwerte vom Benutzer ein (Simulation einer Messung)
 void Sensor_Temperatur::sensorwert_setzen() 
 {
 	int min, max, aktuell;
@@ -38,11 +38,13 @@ void Sensor_Temperatur::sensorwert_setzen()
 	cout << "Bitte geben Sie den aktuellen Wert des Temperatursensors ein: ";
 	cin >> aktuell;
 
+	// Eingegebene Werte in den Attributen speichern
 	temp_Min = min;
 	temp_Max = max;
 	temp_aktuell = aktuell;
 }
 
+// Gibt Name, ID und alle drei Temperaturwerte aus
 void Sensor_Temperatur::sensorwert_ausgeben() 
 {
 	cout << "Der " << get_Sensor_Name() << " hat die ID: " << get_Sensor_ID() << ". Der Minimumwert liegt bei: "
