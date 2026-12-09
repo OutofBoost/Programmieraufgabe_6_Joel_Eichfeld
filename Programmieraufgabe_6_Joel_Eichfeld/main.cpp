@@ -2,15 +2,12 @@
 // * Beispielprogramm für die Verwendung von Konstruktoren und Destruktoren unter C++
 // *
 // * Autor: Joel Eichfeld [jo.eichfeld@gmail.com]
-// * Projekt: Programmaufgabe 5 Wartezimmer
-// * Datum: 02.12.2026
+// * Projekt: Programmaufgabe 6 Wetterstation
+// * Datum: 09.12.2026
 // *
 // * Beschreibung:
-// * Es wird ein Wartezimmer simuliert, in dem Patienten mit Name und Versicherungsnummer 
-// * in eine Queue eingereiht werden.
-// * Diese Patienten werden dann aufgerufen und aus der Queue entfernt. Das Wartezimmer 
-// * hat eine begrenzte Kapazität, die beim Erstellen der Queue festgelegt wird.
-// *
+// * Es wird eine Wetterstation simuliert, in der verschiedene Sensoren (Luftfeuchtigkeit, Windstärke, Temperatur) 
+// * ihre Werte ändern und anzeigen können. 
 // ******************************************************************************************
 
 
@@ -26,15 +23,6 @@ void main()
 {
 	int auswahl_Menue;
 	int auswahl_Sensor;
-
-	float luftfeuchtigkeit;
-
-	float windstaerke;
-	string windrichtung;
-
-	float temp_Min;
-	float temp_Max;
-	float temp_aktuell;
 
 	Sensor_Luftfeuchtigkeit Luftfeuchtigkeitssensor(25.2);
 	Sensor_Windstaerke Windstaerkesensor(10.5, "Nordost");

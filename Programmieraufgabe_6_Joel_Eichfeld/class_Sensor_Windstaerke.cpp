@@ -28,16 +28,16 @@ Sensor_Windstaerke::Sensor_Windstaerke(float windstaerke, string windrichtung)
 
 void Sensor_Windstaerke::sensorwert_setzen() 
 {
-	int windstaerke;
-	string windrichtung;
+	int windstr;
+	string windrich;
 
 	cout << "Bitte geben Sie die Windstaerke in km/h ein: ";
-	cin >> windstaerke;
+	cin >> windstr;
 	cout << "Bitte geben Sie die Windrichtung ein: ";
-	cin >> windrichtung;
+	cin >> windrich;
 
-	windstaerke = windstaerke;
-	windrichtung = windrichtung;
+	windstaerke = windstr;
+	windrichtung = windrich;
 }
 
 void Sensor_Windstaerke::sensorwert_ausgeben() {
